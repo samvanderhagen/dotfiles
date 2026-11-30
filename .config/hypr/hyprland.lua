@@ -37,7 +37,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "nautilus"
-local menu = "wofi"
+local menu = "wofi --show drun"
 
 
 -------------------
@@ -392,3 +392,6 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd([[grim - | tee ~/Pictures/Screenshots/$
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 -- Super + Shift + F: tela cheia de verdade
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+
+-- Agentes de IA: Super+Alt+A abre o Claude Code em ~/Projects
+hl.bind(mainMod .. " + ALT + A", hl.dsp.exec_cmd(terminal .. " --directory ~/Projects bash -ic claude"))
