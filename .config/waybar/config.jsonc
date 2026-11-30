@@ -9,17 +9,25 @@
 
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "pulseaudio", "network", "bluetooth", "battery", "tray"],
+  "modules-right": [
+    "cpu",
+    "memory",
+    "pulseaudio",
+    "network",
+    "bluetooth",
+    "battery",
+    "tray",
+  ],
 
   "hyprland/workspaces": {
     "format": "{id}",
     "persistent-workspaces": { "*": 5 },
-    "on-click": "activate"
+    "on-click": "activate",
   },
   "hyprland/window": {
     "format": "{title}",
     "max-length": 40,
-    "separate-outputs": true
+    "separate-outputs": true,
   },
   "clock": {
     "format": "\uf017  {:%H:%M}",
@@ -33,19 +41,20 @@
     "format-muted": "\udb81\udf5f  mudo",
     "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] },
     "on-click": "pavucontrol",
-    "scroll-step": 5
+    "scroll-step": 5,
   },
   "network": {
     "format-wifi": "\uf1eb  {essid}",
     "format-ethernet": "\udb80\ude00  cabo",
     "format-disconnected": "\udb81\uddaa  off",
-    "tooltip-format": "{ifname}: {ipaddr}"
+    "on-click": "nm-connection-editor",
+    "tooltip-format": "{ifname}: {ipaddr}",
   },
   "battery": {
     "format": "{icon}  {capacity}%",
     "format-charging": "\udb80\udc84  {capacity}%",
     "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
-    "states": { "warning": 25, "critical": 10 }
+    "states": { "warning": 25, "critical": 10 },
   },
   "bluetooth": {
     "format": "\uf293",
@@ -54,7 +63,7 @@
     "format-disabled": "\udb80\udcb2",
     "tooltip-format-connected": "{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}",
-    "on-click": "blueman-manager"
+    "on-click": "blueman-manager",
   },
-  "tray": { "spacing": 8 }
+  "tray": { "spacing": 8 },
 }
